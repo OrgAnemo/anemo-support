@@ -1,196 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anemo — Memory & Stories</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anemo : récits de souvenirs</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1.6;
       background: #F8F5F0;
-      color: #2C3E50;
+      color: #1F2D3A;
     }
-
-    /* Hero */
-    .hero {
-      background: #0D7377;
-      color: #fff;
-      text-align: center;
-      padding: 80px 24px 60px;
-    }
-    .hero .logo { font-size: 56px; font-weight: 800; letter-spacing: -1px; }
-    .hero .tagline { font-size: 20px; opacity: 0.85; margin-top: 12px; line-height: 1.5; }
-    .hero .sub { font-size: 15px; opacity: 0.7; margin-top: 8px; }
-    .download-btn {
+    header { background: #0A5C60; color: #FFFFFF; padding: 40px 20px 36px; }
+    header .contenu, main { max-width: 640px; margin: 0 auto; }
+    main { padding: 28px 20px 48px; }
+    h1 { font-size: 36px; line-height: 1.2; margin: 0; }
+    .sous-titre { font-size: 24px; margin: 8px 0 20px; }
+    .accroche { margin: 0 0 24px; }
+    .bouton {
       display: inline-block;
-      margin-top: 36px;
-      background: #fff;
-      color: #0D7377;
+      background: #FFFFFF;
+      color: #0A5C60;
+      font-weight: 700;
       text-decoration: none;
-      padding: 16px 40px;
+      padding: 14px 22px;
+      border-radius: 12px;
+    }
+    .bouton:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+    section {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD5;
       border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
+      padding: 22px 20px;
+      margin-bottom: 20px;
     }
-
-    /* Section */
-    section { padding: 60px 24px; max-width: 700px; margin: 0 auto; }
-    h2 { font-size: 28px; font-weight: 700; color: #2C3E50; margin-bottom: 32px; text-align: center; }
-
-    /* Features */
-    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 500px) { .features { grid-template-columns: 1fr; } }
-    .feature-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    }
-    .feature-icon { font-size: 32px; margin-bottom: 12px; }
-    .feature-title { font-size: 16px; font-weight: 700; color: #2C3E50; margin-bottom: 6px; }
-    .feature-desc { font-size: 14px; color: #7F8C8D; line-height: 1.6; }
-
-    /* Plans */
-    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 500px) { .plans { grid-template-columns: 1fr; } }
-    .plan-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 28px 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      position: relative;
-    }
-    .plan-card.featured { border: 2px solid #0D7377; }
-    .plan-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0D7377;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
-    .plan-title { font-size: 18px; font-weight: 700; color: #2C3E50; margin-bottom: 4px; }
-    .plan-price { font-size: 26px; font-weight: 800; color: #0D7377; margin: 10px 0 4px; }
-    .plan-period { font-size: 12px; color: #7F8C8D; margin-bottom: 16px; }
-    .plan-features { list-style: none; }
-    .plan-features li {
-      font-size: 13px;
-      color: #444;
-      padding: 5px 0;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .plan-features li::before { content: "✓"; color: #0D7377; font-weight: 700; flex-shrink: 0; }
-
-    /* Freemium */
-    .freemium {
-      text-align: center;
-      background: #F0EDE8;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 20px;
-      font-size: 14px;
-      color: #7F8C8D;
-    }
-    .freemium strong { color: #2C3E50; }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 32px 24px;
-      font-size: 13px;
-      color: #BDC3C7;
-      border-top: 1px solid #E9ECEF;
-    }
-    footer a { color: #0D7377; text-decoration: none; }
+    h2 { font-size: 24px; line-height: 1.3; color: #0A5C60; margin: 0 0 10px; }
+    h3 { font-size: 21px; line-height: 1.3; margin: 0 0 6px; }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    .formule { border-top: 1px solid #E2DDD5; padding-top: 14px; margin-top: 14px; }
+    .formule:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    .prix { white-space: nowrap; font-weight: 700; }
+    a { color: #0A5C60; text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #1F2D3A; outline-offset: 3px; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin: 0 0 10px; }
+    nav li:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
-
-  <!-- Hero -->
-  <div class="hero">
-    <div class="logo">Anemo</div>
-    <div class="tagline">Preserve your memories.<br>Share your story.</div>
-    <div class="sub">Record, transcribe & share your life's most precious moments.</div>
-    <a class="download-btn" href="#">Download on the App Store</a>
-  </div>
-
-  <!-- Features -->
-  <section>
-    <h2>Everything you need to preserve your story</h2>
-    <div class="features">
-      <div class="feature-card">
-        <div class="feature-icon">🎙️</div>
-        <div class="feature-title">Voice Recording</div>
-        <div class="feature-desc">Simply speak. Anemo records your stories with one tap — no typing needed.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📝</div>
-        <div class="feature-title">Auto Transcription</div>
-        <div class="feature-desc">Your words are automatically transcribed in French, so nothing is ever lost.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🤖</div>
-        <div class="feature-title">AI Analysis</div>
-        <div class="feature-desc">People, places, and emotions are automatically detected and organized.</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📖</div>
-        <div class="feature-title">Personalized Audiobooks</div>
-        <div class="feature-desc">Turn your memories into a beautiful audiobook to share with loved ones.</div>
-      </div>
+  <header>
+    <div class="contenu">
+      <h1>Anemo</h1>
+      <p class="sous-titre">Racontez à la voix, en famille</p>
+      <p class="accroche">Anemo garde les souvenirs de votre famille, racontés par ceux qui les ont vécus.</p>
+      <a class="bouton" href="https://apps.apple.com/fr/app/id6754298494">Voir Anemo sur l’App Store</a>
     </div>
-  </section>
+  </header>
 
-  <!-- Plans -->
-  <section>
-    <h2>Choose your plan</h2>
-    <div class="plans">
-      <div class="plan-card">
-        <div class="plan-badge">🏅 Founder's Edition</div>
-        <div class="plan-title" style="margin-top:12px">Édition Fondatrice</div>
-        <div class="plan-price">97€</div>
-        <div class="plan-period">One-time payment · 90 days Premium</div>
-        <ul class="plan-features">
-          <li>90 days Premium access</li>
-          <li>Unlimited recordings</li>
-          <li>1 Personalized Audiobook</li>
-          <li>Exclusive Founder Badge</li>
-          <li>Returns to Freemium after 90 days</li>
+  <main>
+    <section>
+      <h2>Racontez à la voix</h2>
+      <p>Appuyez, parlez, c’est tout. Anemo transcrit vos paroles, sur l’appareil quand c’est possible.</p>
+    </section>
+
+    <section>
+      <h2>Des questions pour aller plus loin</h2>
+      <p>Une intelligence artificielle (IA) vous propose quelques questions bienveillantes. Vous y répondez à voix haute, à votre rythme.</p>
+    </section>
+
+    <section>
+      <h2>Des récits écrits avec vos mots</h2>
+      <p>À partir de vos seuls enregistrements, Anemo rédige un récit que vous pouvez relire.</p>
+    </section>
+
+    <section>
+      <h2>Vos données</h2>
+      <p>Hébergées dans l’Union européenne (Paris).</p>
+      <p>L’IA est fournie par OpenAI (traitement hors UE, sans entraînement des modèles sur vos données) : Anemo vous demande votre autorisation avant tout envoi.</p>
+      <p>Pas de publicité, aucun traceur.</p>
+    </section>
+
+    <section>
+      <h2>Formules</h2>
+      <div class="formule">
+        <h3>Gratuit</h3>
+        <p>2 souvenirs par mois, 5 minutes par enregistrement, premier récit offert.</p>
+      </div>
+      <div class="formule">
+        <h3>Premium</h3>
+        <p><span class="prix">6,99 €</span> par mois, ou <span class="prix">67 €</span> par an avec un essai gratuit de 7 jours.</p>
+        <p>Souvenirs illimités dans un usage raisonnable, 2 récits inclus chaque mois.</p>
+        <p>Renouvellement automatique, résiliable à tout moment dans les réglages de votre compte Apple, au moins 24 heures avant la fin de la période.</p>
+      </div>
+      <div class="formule">
+        <h3>Récit à l’unité</h3>
+        <p><span class="prix">2,99 €</span></p>
+      </div>
+    </section>
+
+    <nav aria-label="Liens">
+      <section>
+        <h2>Liens</h2>
+        <ul>
+          <li><a href="https://apps.apple.com/fr/app/id6754298494">Voir Anemo sur l’App Store</a></li>
+          <li><a href="index.html">Aide et contact</a></li>
+          <li><a href="https://organemo.github.io/anemo-legal/conditions.html">Conditions d’utilisation</a></li>
+          <li><a href="https://organemo.github.io/anemo-legal/confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="https://organemo.github.io/anemo-legal/mentions-legales.html">Mentions légales</a></li>
         </ul>
-      </div>
-      <div class="plan-card featured">
-        <div class="plan-badge">⭐ Most Popular</div>
-        <div class="plan-title" style="margin-top:12px">Premium Fondateur</div>
-        <div class="plan-price">9€<span style="font-size:14px;font-weight:400">/month</span></div>
-        <div class="plan-period">12-month minimum commitment</div>
-        <ul class="plan-features">
-          <li>Unlimited recordings</li>
-          <li>2 Audiobooks / year</li>
-          <li>Exclusive Founder Badge</li>
-          <li>Less than 10€/month</li>
-        </ul>
-      </div>
-    </div>
-    <div class="freemium">
-      <strong>Free forever</strong> — 5 min recording / month · 2 memories / month
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 Anemo. All rights reserved.</p>
-    <p style="margin-top:8px">
-      <a href="index.html">Support & Contact</a> · <a href="mailto:anemoapp@gmail.com">anemoapp@gmail.com</a>
-    </p>
-  </footer>
-
+      </section>
+    </nav>
+  </main>
 </body>
 </html>
